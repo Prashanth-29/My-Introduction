@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D.S. Prashanth | Futuristic Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0a0a12;
+            --text-color: #e2e8f0;
+            --accent-glow: #00f0ff;
+            --accent-purple: #7000ff;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(0, 240, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(112, 0, 255, 0.05) 0%, transparent 40%);
+        }
+
+        /* Futuristic Background Grid */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            color: var(--accent-glow);
+            text-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 8rem 5% 4rem 5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, var(--accent-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            font-size: 1.75rem;
+            color: #a0aec0;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            border: 1px solid var(--accent-glow);
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            background: rgba(0, 240, 255, 0.05);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+            transition: 0.4s;
+        }
+
+        .btn:hover {
+            background: var(--accent-glow);
+            color: #000;
+            box-shadow: 0 0 25px var(--accent-glow);
+            font-weight: bold;
+        }
+
+        /* Section Universal Styles */
+        .section-title {
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-glow);
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            border-radius: 8px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .card p {
+            color: #a0aec0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(112, 0, 255, 0.2);
+            border: 1px solid var(--accent-purple);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+            color: #718096;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 1.5rem 5%; }
+            nav { display: none; } /* Kept simple for mobile */
+            .hero h1 { font-size: 2.5rem; }
+            .hero h2 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">DSP //</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <h1>D.S. PRASHANTH</h1>
+            <h2>Welcome to my professional nexus. I turn complex challenges into simple, elegant digital systems.</h2>
+            <a href="#about" class="btn">Initiate Briefing</a>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">Core Profile</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>About Me</h3>
+                    <p>Since I cannot open external URLs right now to copy your specific text, this area is reserved completely for your direct personal intro. It's built to present your exact experience elegantly, without any confusing jargon, keeping it simple for recruiters or visitors to digest.</p>
+                </div>
+                <div class="card">
+                    <h3>Domain Expertise</h3>
+                    <p>A showcase of the strategic skillsets and operational domains honed throughout my professional journey.</p>
+                    <div>
+                        <span class="tag">Strategy</span>
+                        <span class="tag">Execution</span>
+                        <span class="tag">Innovation</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements">
+            <h2 class="section-title">Key Milestones</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Milestone Alpha</h3>
+                    <p>Add your major breakthrough project, corporate recognition, or milestone here. Designed to emphasize impact and results.</p>
+                </div>
+                <div class="card">
+                    <h3>Milestone Beta</h3>
+                    <p>Highlight your leadership, technical mastery, or execution excellence that makes your professional profile stand out.</p>
+                </div>
+                <div class="card">
+                    <h3>Academic & Professional Credentials</h3>
+                    <p>A chronological repository of certified excellence, degrees, or key organizational impacts made over time.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2 class="section-title">Establish Connection</h2>
+            <div class="card" style="max-width: 600px;">
+                <h3>Let's Network</h3>
+                <p style="margin-bottom: 1.5rem;">Feel free to reach out to review my comprehensive credentials or to collaborate on future ventures.</p>
+                <a href="https://www.linkedin.com/in/d-s-prashanth-02b249187/" target="_blank" class="btn">Connect on LinkedIn</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 D.S. Prashanth. Secure, trusted architecture. No tracking. No Ads.</p>
+    </footer>
+
+</body>
+</html>
